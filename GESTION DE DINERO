@@ -1,0 +1,104 @@
+import java.util.*;
+import java.util.Scanner;
+import java.util.Random;
+import java.util.Queue;
+import java.time.LocalDateTime;
+
+
+public class GestionDeTareas {
+	 public static Queue<String> transacc = new LinkedList<>();
+	 public static float diner;
+	 public static Stack<Float> dinero = new Stack<>();
+ 	 public static String prioridad1= ("Alta");
+	 public static String prioridad2= ("Media");
+	 public static String prioridad3=("Baja");
+	 public static int opcion= 0;
+	 public static int ID = (int)(Math.random() *9000) + 1000;
+	 public static float retiro;
+	 
+	 public static void DINERO() {
+		 
+		 do {
+			 //App De Gestion de Dinero
+	    	   System.out.println("----------MENU----------");
+	    	   System.out.println("1.) Ingresar dinero");
+	    	   System.out.println("2.) Ver dinero");
+	    	   System.out.println("3.) Retirar dinero");
+	    	   System.out.println("4.) Salir");
+	    	   System.out.println("5.) Historial de movimientos");
+	    	   System.out.println("Ingresa la opcion");
+	    	   Scanner opc= new Scanner(System.in);   	 
+	    	    int opcion= opc.nextInt();
+			
+			 switch(opcion) {
+			 case 1 :
+				 //PRIORIDAD ALTA (USO DE PILA)
+				 Scanner $ = new Scanner(System.in);
+				 System.out.println("Ponga la cantidad que desea ingresar");
+				 diner= $.nextFloat();
+				 dinero.push(diner);
+				 System.out.println("Ingresaste "+"$"+diner+" Con Exito!");
+				 System.out.println("ID: "+ID);
+				 
+				 break;
+			 case 2:				 
+				 System.out.println("Tienes: "+"$"+dinero.peek());
+				 System.out.println("ID: "+ID);
+			     break;
+			 case 3:
+				 
+				 Scanner a= new Scanner(System.in);
+				 System.out.println("Para retirar, ingresa la cantidad a retirar");
+				 retiro= a.nextFloat();
+				 float saldoactual=dinero.peek();
+				 if(retiro>saldoactual) {
+					 System.out.println("No tienes esa cantidad para retirar");
+					 
+				 }else {
+					 
+					 dinero.pop();
+					 dinero.push(saldoactual-retiro);
+					 System.out.println("Retiro con exito.. Nuevo saldo: $"+(saldoactual-retiro));
+					 System.out.println("ID: "+ID);
+				 }
+				 
+				 
+			     break;
+			 case 4:
+				 System.out.println("Saliendo..");
+				 System.exit(0);break;
+			 case 5:	
+				 //PRIORIDAD MEDIA (USO DE COLA)
+					 System.out.println("\n-----HISTORIAL DE MOVIMIENTOS-----");
+					 if(diner>0) {
+						 LocalDateTime horafecha= LocalDateTime.now();						 
+						 transacc.add("ID: " + ID + " Descripcion: Ingreso de dinero Se ingreso: "+"$"+diner+" - Prioridad: " + prioridad2);					 
+						 System.out.println("Mov: "+transacc+"Hora:"+horafecha);	
+						   
+					 }else {
+						 System.out.println("No hay movimientos recientes");
+					 }
+					 if(retiro>0) {
+						 LocalDateTime horafecha= LocalDateTime.now();
+						 transacc.add("ID: " + ID + " Descripcion: Retiro de dinero - Prioridad: " + prioridad2);
+						 String ultimo = ((LinkedList<String>) transacc).getLast();
+						 System.out.println("Mov: "+ultimo+" Hora: "+horafecha);
+					 }
+				 break;
+				 
+		     default:
+		    	 System.out.println("Error opcion invalida");
+			 }
+						 
+			 
+		   }while(opcion!=4);
+		 
+		  }		    
+	 	 
+	 public static void main(String[] args) {   
+    	   DINERO();
+    	   
+    	   
+    	   }
+   
+}
